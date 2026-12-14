@@ -1,3 +1,8 @@
+---
+name: sheets-kpi-dashboard
+description: Turn raw sales CSV/XLSX data into a formatted Excel KPI dashboard with native charts and live formulas, plus Google Sheets-ready CSV exports and an Apps Script template. Use for executive sales reporting and monthly KPI workbooks.
+---
+
 # sheets-kpi-dashboard — skill brief
 
 **What:** Turn a raw 2026 sales CSV into a formatted Excel KPI dashboard
