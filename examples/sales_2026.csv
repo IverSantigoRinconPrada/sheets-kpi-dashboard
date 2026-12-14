@@ -1,0 +1,201 @@
+date,product,category,region,units,unit_price,unit_cost
+2026-01-01,Dumbbell Set 20kg,Sports,Central,37,129.0,69.0
+2026-01-02,Standing Desk,Furniture,West,40,549.0,319.0
+2026-01-03,Ergonomic Chair,Furniture,Central,3,329.0,189.0
+2026-01-03,Laptop Pro 14,Electronics,South,5,1299.0,899.0
+2026-01-03,Standing Desk,Furniture,South,27,549.0,319.0
+2026-01-03,Standing Desk,Furniture,Central,17,549.0,319.0
+2026-01-03,Yoga Mat Premium,Sports,North,23,59.0,27.0
+2026-01-06,Organic Olive Oil,Grocery,West,16,19.0,9.0
+2026-01-09,Dumbbell Set 20kg,Sports,South,30,129.0,69.0
+2026-01-09,Dumbbell Set 20kg,Sports,North,5,129.0,69.0
+2026-01-10,Organic Olive Oil,Grocery,North,23,19.0,9.0
+2026-01-15,Yoga Mat Premium,Sports,Central,13,59.0,27.0
+2026-01-18,Coffee Beans 1kg,Grocery,South,32,24.0,11.0
+2026-01-18,Yoga Mat Premium,Sports,Central,39,59.0,27.0
+2026-01-19,Dumbbell Set 20kg,Sports,Central,34,129.0,69.0
+2026-01-19,Laptop Pro 14,Electronics,East,37,1299.0,899.0
+2026-01-22,Organic Olive Oil,Grocery,Central,21,19.0,9.0
+2026-01-24,Dumbbell Set 20kg,Sports,North,35,129.0,69.0
+2026-01-24,Ergonomic Chair,Furniture,East,19,329.0,189.0
+2026-01-24,Ergonomic Chair,Furniture,South,14,329.0,189.0
+2026-01-25,Coffee Beans 1kg,Grocery,East,33,24.0,11.0
+2026-01-25,Laptop Pro 14,Electronics,North,10,1299.0,899.0
+2026-01-28,Laptop Pro 14,Electronics,Central,19,1299.0,899.0
+2026-01-28,Organic Olive Oil,Grocery,North,33,19.0,9.0
+2026-01-28,Standing Desk,Furniture,North,25,549.0,319.0
+2026-02-02,Standing Desk,Furniture,Central,6,549.0,319.0
+2026-02-02,Wireless Headphones,Electronics,South,5,149.0,79.0
+2026-02-03,Laptop Pro 14,Electronics,South,20,1299.0,899.0
+2026-02-05,Coffee Beans 1kg,Grocery,North,16,24.0,11.0
+2026-02-05,Dumbbell Set 20kg,Sports,Central,11,129.0,69.0
+2026-02-05,Dumbbell Set 20kg,Sports,North,37,129.0,69.0
+2026-02-05,Laptop Pro 14,Electronics,North,28,1299.0,899.0
+2026-02-05,Wireless Headphones,Electronics,Central,6,149.0,79.0
+2026-02-06,Dumbbell Set 20kg,Sports,North,36,129.0,69.0
+2026-02-07,Coffee Beans 1kg,Grocery,South,4,24.0,11.0
+2026-02-08,Laptop Pro 14,Electronics,Central,13,1299.0,899.0
+2026-02-09,Dumbbell Set 20kg,Sports,South,35,129.0,69.0
+2026-02-09,Dumbbell Set 20kg,Sports,South,5,129.0,69.0
+2026-02-09,Ergonomic Chair,Furniture,South,36,329.0,189.0
+2026-02-09,Ergonomic Chair,Furniture,East,29,329.0,189.0
+2026-02-09,Laptop Pro 14,Electronics,West,1,1299.0,899.0
+2026-02-10,Coffee Beans 1kg,Grocery,West,5,24.0,11.0
+2026-02-11,Yoga Mat Premium,Sports,West,19,59.0,27.0
+2026-02-12,Coffee Beans 1kg,Grocery,East,18,24.0,11.0
+2026-02-12,Ergonomic Chair,Furniture,East,1,329.0,189.0
+2026-02-12,Wireless Headphones,Electronics,South,24,149.0,79.0
+2026-02-13,Ergonomic Chair,Furniture,South,5,329.0,189.0
+2026-02-13,Laptop Pro 14,Electronics,West,17,1299.0,899.0
+2026-02-13,Standing Desk,Furniture,East,38,549.0,319.0
+2026-02-14,Organic Olive Oil,Grocery,West,29,19.0,9.0
+2026-02-15,Coffee Beans 1kg,Grocery,East,11,24.0,11.0
+2026-02-16,Dumbbell Set 20kg,Sports,East,12,129.0,69.0
+2026-02-18,Dumbbell Set 20kg,Sports,South,28,129.0,69.0
+2026-02-18,Laptop Pro 14,Electronics,Central,21,1299.0,899.0
+2026-02-18,Wireless Headphones,Electronics,South,1,149.0,79.0
+2026-02-20,Laptop Pro 14,Electronics,West,38,1299.0,899.0
+2026-02-21,Dumbbell Set 20kg,Sports,West,30,129.0,69.0
+2026-02-22,Standing Desk,Furniture,North,23,549.0,319.0
+2026-02-24,Dumbbell Set 20kg,Sports,South,31,129.0,69.0
+2026-02-24,Dumbbell Set 20kg,Sports,West,17,129.0,69.0
+2026-02-27,Coffee Beans 1kg,Grocery,Central,32,24.0,11.0
+2026-02-27,Laptop Pro 14,Electronics,East,26,1299.0,899.0
+2026-02-27,Laptop Pro 14,Electronics,Central,10,1299.0,899.0
+2026-02-28,Dumbbell Set 20kg,Sports,South,4,129.0,69.0
+2026-02-28,Ergonomic Chair,Furniture,South,27,329.0,189.0
+2026-02-28,Wireless Headphones,Electronics,West,9,149.0,79.0
+2026-03-01,Standing Desk,Furniture,Central,15,549.0,319.0
+2026-03-01,Wireless Headphones,Electronics,South,37,149.0,79.0
+2026-03-03,Standing Desk,Furniture,Central,21,549.0,319.0
+2026-03-06,Coffee Beans 1kg,Grocery,North,7,24.0,11.0
+2026-03-06,Dumbbell Set 20kg,Sports,Central,20,129.0,69.0
+2026-03-06,Wireless Headphones,Electronics,West,3,149.0,79.0
+2026-03-07,Coffee Beans 1kg,Grocery,North,39,24.0,11.0
+2026-03-08,Ergonomic Chair,Furniture,Central,32,329.0,189.0
+2026-03-08,Wireless Headphones,Electronics,South,21,149.0,79.0
+2026-03-09,Ergonomic Chair,Furniture,South,22,329.0,189.0
+2026-03-09,Organic Olive Oil,Grocery,North,26,19.0,9.0
+2026-03-11,Yoga Mat Premium,Sports,East,27,59.0,27.0
+2026-03-12,Dumbbell Set 20kg,Sports,East,20,129.0,69.0
+2026-03-13,Laptop Pro 14,Electronics,East,19,1299.0,899.0
+2026-03-13,Organic Olive Oil,Grocery,South,30,19.0,9.0
+2026-03-14,Dumbbell Set 20kg,Sports,North,25,129.0,69.0
+2026-03-14,Organic Olive Oil,Grocery,East,7,19.0,9.0
+2026-03-14,Yoga Mat Premium,Sports,West,4,59.0,27.0
+2026-03-15,Organic Olive Oil,Grocery,South,24,19.0,9.0
+2026-03-16,Organic Olive Oil,Grocery,West,36,19.0,9.0
+2026-03-17,Yoga Mat Premium,Sports,South,35,59.0,27.0
+2026-03-18,Wireless Headphones,Electronics,South,10,149.0,79.0
+2026-03-18,Yoga Mat Premium,Sports,East,5,59.0,27.0
+2026-03-19,Ergonomic Chair,Furniture,West,9,329.0,189.0
+2026-03-20,Coffee Beans 1kg,Grocery,North,30,24.0,11.0
+2026-03-22,Wireless Headphones,Electronics,South,16,149.0,79.0
+2026-03-22,Yoga Mat Premium,Sports,East,26,59.0,27.0
+2026-03-22,Yoga Mat Premium,Sports,South,30,59.0,27.0
+2026-03-25,Ergonomic Chair,Furniture,East,11,329.0,189.0
+2026-03-25,Organic Olive Oil,Grocery,North,19,19.0,9.0
+2026-03-27,Organic Olive Oil,Grocery,Central,13,19.0,9.0
+2026-03-27,Standing Desk,Furniture,South,2,549.0,319.0
+2026-03-27,Wireless Headphones,Electronics,West,2,149.0,79.0
+2026-03-28,Yoga Mat Premium,Sports,East,37,59.0,27.0
+2026-04-01,Organic Olive Oil,Grocery,East,25,19.0,9.0
+2026-04-01,Wireless Headphones,Electronics,East,20,149.0,79.0
+2026-04-02,Standing Desk,Furniture,West,25,549.0,319.0
+2026-04-02,Standing Desk,Furniture,Central,24,549.0,319.0
+2026-04-04,Standing Desk,Furniture,South,5,549.0,319.0
+2026-04-04,Standing Desk,Furniture,South,18,549.0,319.0
+2026-04-04,Yoga Mat Premium,Sports,East,30,59.0,27.0
+2026-04-05,Coffee Beans 1kg,Grocery,West,21,24.0,11.0
+2026-04-06,Dumbbell Set 20kg,Sports,North,17,129.0,69.0
+2026-04-07,Wireless Headphones,Electronics,North,28,149.0,79.0
+2026-04-08,Standing Desk,Furniture,West,23,549.0,319.0
+2026-04-09,Standing Desk,Furniture,East,4,549.0,319.0
+2026-04-10,Yoga Mat Premium,Sports,Central,32,59.0,27.0
+2026-04-13,Dumbbell Set 20kg,Sports,Central,17,129.0,69.0
+2026-04-14,Organic Olive Oil,Grocery,Central,30,19.0,9.0
+2026-04-15,Dumbbell Set 20kg,Sports,East,3,129.0,69.0
+2026-04-16,Dumbbell Set 20kg,Sports,East,12,129.0,69.0
+2026-04-16,Standing Desk,Furniture,West,4,549.0,319.0
+2026-04-16,Wireless Headphones,Electronics,Central,4,149.0,79.0
+2026-04-18,Standing Desk,Furniture,West,15,549.0,319.0
+2026-04-18,Standing Desk,Furniture,West,32,549.0,319.0
+2026-04-22,Organic Olive Oil,Grocery,East,14,19.0,9.0
+2026-04-22,Organic Olive Oil,Grocery,North,8,19.0,9.0
+2026-04-22,Organic Olive Oil,Grocery,West,40,19.0,9.0
+2026-04-22,Standing Desk,Furniture,Central,31,549.0,319.0
+2026-04-23,Coffee Beans 1kg,Grocery,West,18,24.0,11.0
+2026-04-26,Laptop Pro 14,Electronics,North,19,1299.0,899.0
+2026-04-26,Wireless Headphones,Electronics,North,35,149.0,79.0
+2026-04-28,Organic Olive Oil,Grocery,South,32,19.0,9.0
+2026-05-01,Coffee Beans 1kg,Grocery,Central,3,24.0,11.0
+2026-05-02,Wireless Headphones,Electronics,South,14,149.0,79.0
+2026-05-02,Yoga Mat Premium,Sports,East,39,59.0,27.0
+2026-05-03,Standing Desk,Furniture,West,8,549.0,319.0
+2026-05-04,Yoga Mat Premium,Sports,North,36,59.0,27.0
+2026-05-07,Organic Olive Oil,Grocery,South,17,19.0,9.0
+2026-05-07,Wireless Headphones,Electronics,South,27,149.0,79.0
+2026-05-08,Laptop Pro 14,Electronics,Central,6,1299.0,899.0
+2026-05-08,Yoga Mat Premium,Sports,West,29,59.0,27.0
+2026-05-09,Laptop Pro 14,Electronics,South,28,1299.0,899.0
+2026-05-09,Yoga Mat Premium,Sports,Central,26,59.0,27.0
+2026-05-10,Wireless Headphones,Electronics,South,19,149.0,79.0
+2026-05-14,Dumbbell Set 20kg,Sports,North,31,129.0,69.0
+2026-05-14,Laptop Pro 14,Electronics,North,6,1299.0,899.0
+2026-05-14,Organic Olive Oil,Grocery,East,28,19.0,9.0
+2026-05-16,Coffee Beans 1kg,Grocery,North,6,24.0,11.0
+2026-05-17,Wireless Headphones,Electronics,West,37,149.0,79.0
+2026-05-18,Dumbbell Set 20kg,Sports,West,6,129.0,69.0
+2026-05-20,Wireless Headphones,Electronics,South,20,149.0,79.0
+2026-05-20,Yoga Mat Premium,Sports,East,2,59.0,27.0
+2026-05-21,Organic Olive Oil,Grocery,North,27,19.0,9.0
+2026-05-22,Laptop Pro 14,Electronics,North,28,1299.0,899.0
+2026-05-23,Coffee Beans 1kg,Grocery,Central,1,24.0,11.0
+2026-05-23,Laptop Pro 14,Electronics,Central,25,1299.0,899.0
+2026-05-23,Standing Desk,Furniture,North,20,549.0,319.0
+2026-05-24,Coffee Beans 1kg,Grocery,West,8,24.0,11.0
+2026-05-24,Laptop Pro 14,Electronics,East,4,1299.0,899.0
+2026-05-25,Dumbbell Set 20kg,Sports,West,4,129.0,69.0
+2026-05-25,Ergonomic Chair,Furniture,Central,7,329.0,189.0
+2026-05-26,Laptop Pro 14,Electronics,Central,20,1299.0,899.0
+2026-05-26,Standing Desk,Furniture,East,28,549.0,319.0
+2026-05-27,Laptop Pro 14,Electronics,Central,30,1299.0,899.0
+2026-05-28,Laptop Pro 14,Electronics,North,35,1299.0,899.0
+2026-05-28,Yoga Mat Premium,Sports,Central,10,59.0,27.0
+2026-06-03,Laptop Pro 14,Electronics,South,19,1299.0,899.0
+2026-06-03,Laptop Pro 14,Electronics,North,16,1299.0,899.0
+2026-06-04,Ergonomic Chair,Furniture,East,8,329.0,189.0
+2026-06-04,Laptop Pro 14,Electronics,East,16,1299.0,899.0
+2026-06-05,Yoga Mat Premium,Sports,South,34,59.0,27.0
+2026-06-06,Standing Desk,Furniture,South,30,549.0,319.0
+2026-06-06,Wireless Headphones,Electronics,East,33,149.0,79.0
+2026-06-06,Yoga Mat Premium,Sports,Central,5,59.0,27.0
+2026-06-07,Yoga Mat Premium,Sports,East,18,59.0,27.0
+2026-06-08,Coffee Beans 1kg,Grocery,West,5,24.0,11.0
+2026-06-08,Coffee Beans 1kg,Grocery,Central,13,24.0,11.0
+2026-06-09,Dumbbell Set 20kg,Sports,West,28,129.0,69.0
+2026-06-10,Ergonomic Chair,Furniture,South,27,329.0,189.0
+2026-06-10,Standing Desk,Furniture,South,24,549.0,319.0
+2026-06-10,Standing Desk,Furniture,South,10,549.0,319.0
+2026-06-10,Standing Desk,Furniture,East,22,549.0,319.0
+2026-06-11,Wireless Headphones,Electronics,South,13,149.0,79.0
+2026-06-13,Ergonomic Chair,Furniture,Central,37,329.0,189.0
+2026-06-13,Laptop Pro 14,Electronics,West,6,1299.0,899.0
+2026-06-13,Yoga Mat Premium,Sports,South,5,59.0,27.0
+2026-06-14,Coffee Beans 1kg,Grocery,North,1,24.0,11.0
+2026-06-15,Yoga Mat Premium,Sports,Central,1,59.0,27.0
+2026-06-16,Coffee Beans 1kg,Grocery,Central,34,24.0,11.0
+2026-06-16,Wireless Headphones,Electronics,North,39,149.0,79.0
+2026-06-17,Yoga Mat Premium,Sports,Central,29,59.0,27.0
+2026-06-18,Ergonomic Chair,Furniture,East,3,329.0,189.0
+2026-06-18,Laptop Pro 14,Electronics,East,15,1299.0,899.0
+2026-06-19,Coffee Beans 1kg,Grocery,East,16,24.0,11.0
+2026-06-20,Wireless Headphones,Electronics,Central,3,149.0,79.0
+2026-06-21,Organic Olive Oil,Grocery,West,34,19.0,9.0
+2026-06-21,Organic Olive Oil,Grocery,North,16,19.0,9.0
+2026-06-21,Wireless Headphones,Electronics,North,26,149.0,79.0
+2026-06-21,Yoga Mat Premium,Sports,South,29,59.0,27.0
+2026-06-23,Organic Olive Oil,Grocery,South,17,19.0,9.0
+2026-06-23,Standing Desk,Furniture,East,26,549.0,319.0
+2026-06-23,Yoga Mat Premium,Sports,West,26,59.0,27.0
+2026-06-28,Wireless Headphones,Electronics,East,33,149.0,79.0

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sheets-kpi-dashboard"
+version = "0.1.0"
+description = "Turn a raw 2026 sales dataset into a formatted Excel KPI dashboard workbook (native charts + formulas) plus Google Sheets-ready CSV exports and an Apps Script template."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    { name = "Iver Santiago Rincon Prada", email = "soyangusmacgyver@gmail.com" },
+]
+dependencies = [
+    "pandas",
+    "openpyxl",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+sheets-kpi = "sheets_kpi.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

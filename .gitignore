@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+*.xlsx
+*.db
+.env
+exports/
+demo_output/
+examples/demo_output/
+.DS_Store
