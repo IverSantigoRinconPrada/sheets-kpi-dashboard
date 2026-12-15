@@ -3,7 +3,8 @@
 ![version](https://img.shields.io/badge/version-0.1.0-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
-![tests](https://img.shields.io/badge/tests-18%20passed-brightgreen)
+[![CI](https://github.com/IverSantigoRinconPrada/sheets-kpi-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/IverSantigoRinconPrada/sheets-kpi-dashboard/actions/workflows/ci.yml)
+![tests](https://img.shields.io/badge/tests-38%20passed-brightgreen)
 ![offline](https://img.shields.io/badge/offline-yes-lightgrey)
 
 Turn a raw 2026 sales dataset into a formatted **Excel KPI dashboard workbook**
@@ -71,7 +72,7 @@ python -m venv .venv
 .venv\Scripts\activate        # Windows; on macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 pip install -e .
-pytest                        # 18 tests, fully offline
+pytest                        # 38 tests, fully offline
 ```
 
 ### Offline demo
