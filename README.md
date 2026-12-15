@@ -53,9 +53,16 @@ May $302,365 · Jun $216,808.
 | `KPI_by_Category` | Revenue, units, orders per category (color scale on revenue) |
 | `Top_Products` | Top products by revenue (color scale on revenue) |
 
-Invalid rows (bad dates, non-numeric or non-positive units/prices, missing
-product/category/region) are dropped during cleaning and counted in the KPI
-JSON output (`dropped_rows`).
+Invalid rows (bad dates, non-numeric or non-positive units/prices, negative
+`unit_cost`, non-finite amounts, missing product/category/region) are dropped
+during cleaning and counted in the KPI JSON output (`dropped_rows`) — negative
+or zero sales rows are excluded, never netted into totals. Duplicate rows are
+kept and counted individually. Empty or all-invalid input still produces zero
+KPIs and a header-only workbook. If required columns are missing (after
+alias normalisation), cleaning raises a `ValueError` listing the expected
+columns vs the columns found; the CLI prints that error and exits with code 2.
+The first month's month-over-month growth is `None` in the KPI dict and `0.0`
+in the `KPI_by_Month` sheet, so Excel never shows `#DIV/0!`.
 
 ## Quick start
 

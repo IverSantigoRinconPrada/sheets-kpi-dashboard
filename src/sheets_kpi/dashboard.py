@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 from typing import Any
 
@@ -62,27 +63,39 @@ def _write_table(ws, headers: list[str], rows: list[list[Any]], start_row: int =
 
 def _monthly_frame(cleaned: pd.DataFrame, kpis: dict[str, Any]) -> pd.DataFrame:
     rows = []
-    for month, revenue in sorted(kpis["revenue_by_month"].items()):
+    for month, revenue in sorted(kpis.get("revenue_by_month", {}).items()):
         subset = cleaned[cleaned["month"] == month]
+        mom = kpis.get("month_over_month_growth", {}).get(month)
+        try:
+            mom_value = float(mom) if mom is not None else 0.0
+        except (TypeError, ValueError):
+            mom_value = 0.0
+        if not math.isfinite(mom_value):
+            # First/undefined month (single-month data, zero prior month):
+            # write finite 0.0 so Excel never shows #DIV/0! from this cell.
+            mom_value = 0.0
         rows.append({
             "month": month,
             "revenue": revenue,
             "units": float(subset["units"].sum()),
             "orders": int(len(subset)),
-            "mom_growth_pct": kpis["month_over_month_growth"].get(month),
+            "mom_growth_pct": mom_value,
         })
     return pd.DataFrame(rows, columns=["month", "revenue", "units", "orders", "mom_growth_pct"])
 
 
 def _category_frame(kpis: dict[str, Any]) -> pd.DataFrame:
     return pd.DataFrame(
-        kpis["category_breakdown"],
+        kpis.get("category_breakdown", []) if kpis else [],
         columns=["category", "revenue", "units", "orders"],
     )
 
 
 def _top_frame(kpis: dict[str, Any]) -> pd.DataFrame:
-    return pd.DataFrame(kpis["top_products"], columns=["product", "revenue", "units", "orders"])
+    return pd.DataFrame(
+        kpis.get("top_products", []) if kpis else [],
+        columns=["product", "revenue", "units", "orders"],
+    )
 
 
 def build_dashboard(df: pd.DataFrame, output: str | Path) -> Path:
@@ -91,6 +104,10 @@ def build_dashboard(df: pd.DataFrame, output: str | Path) -> Path:
     Sheets: ``Dashboard`` (KPI cards with live SUM formulas referencing
     ``Data`` plus native charts), ``Data``, ``KPI_by_Month``,
     ``KPI_by_Category`` and ``Top_Products``. Returns the output path.
+
+    Empty or all-invalid input still builds a workbook (header-only
+    sheets, zero-valued KPI formulas guarded with ``IF(...=0,0,...)``).
+    Missing required columns raise ``ValueError`` from cleaning.
     """
     cleaned, _dropped = clean_sales_data(df)
     kpis = compute_kpis(df)
@@ -145,11 +162,12 @@ def build_dashboard(df: pd.DataFrame, output: str | Path) -> Path:
     )
     for r in range(2, c_last + 1):
         ws_cat.cell(row=r, column=2).number_format = MONEY_FMT
-    ws_cat.conditional_formatting.add(
-        f"B2:B{c_last}",
-        ColorScaleRule(start_type="min", start_color="F2F2F2",
-                       end_type="max", end_color="2E75B6"),
-    )
+    if c_last >= 2:  # empty frame -> c_last==1, B2:B1 is an invalid range
+        ws_cat.conditional_formatting.add(
+            f"B2:B{c_last}",
+            ColorScaleRule(start_type="min", start_color="F2F2F2",
+                           end_type="max", end_color="2E75B6"),
+        )
 
     # --- Top_Products ---
     ws_top = wb.create_sheet("Top_Products")
@@ -160,11 +178,12 @@ def build_dashboard(df: pd.DataFrame, output: str | Path) -> Path:
     )
     for r in range(2, t_last + 1):
         ws_top.cell(row=r, column=2).number_format = MONEY_FMT
-    ws_top.conditional_formatting.add(
-        f"B2:B{t_last}",
-        ColorScaleRule(start_type="min", start_color="FFF2CC",
-                       end_type="max", end_color="548235"),
-    )
+    if t_last >= 2:  # empty frame -> t_last==1, B2:B1 is an invalid range
+        ws_top.conditional_formatting.add(
+            f"B2:B{t_last}",
+            ColorScaleRule(start_type="min", start_color="FFF2CC",
+                           end_type="max", end_color="548235"),
+        )
 
     # --- Dashboard ---
     ws = wb.create_sheet("Dashboard", 0)

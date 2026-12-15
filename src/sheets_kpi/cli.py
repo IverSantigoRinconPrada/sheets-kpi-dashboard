@@ -23,12 +23,18 @@ def _cmd_dashboard(args: argparse.Namespace) -> int:
     if not input_path.exists():
         print(f"error: input file not found: {input_path}", file=sys.stderr)
         return 2
-    df = pd.read_csv(input_path)
-    kpis = compute_kpis(df)
     output = Path(args.output)
-    build_dashboard(df, output)
-    if args.sheets_dir:
-        export_sheets_csv(df, kpis, Path(args.sheets_dir))
+    try:
+        df = pd.read_csv(input_path)
+        kpis = compute_kpis(df)  # ValueError on missing required columns
+        build_dashboard(df, output)
+        if args.sheets_dir:
+            export_sheets_csv(df, kpis, Path(args.sheets_dir))
+    except (ValueError, OSError) as exc:
+        # Covers missing-column ValueError, EmptyDataError/ParserError
+        # (ValueError subclasses) and unreadable/unwritable paths.
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
     print(f"Dashboard written to {output}")
     _print_kpis(kpis)
     return 0
@@ -41,7 +47,14 @@ def _sample_dataframe():
         from generate_sample_data import generate_dataframe
 
         return generate_dataframe()
-    except Exception:
+    except (ImportError, OSError) as exc:
+        # Installed-layout fallback (examples/ not shipped): surface the
+        # reason instead of silently swallowing the import failure.
+        print(
+            f"warning: could not import examples/generate_sample_data.py "
+            f"({exc!r}); using built-in sample generator",
+            file=sys.stderr,
+        )
         import random
         from datetime import date, timedelta
 

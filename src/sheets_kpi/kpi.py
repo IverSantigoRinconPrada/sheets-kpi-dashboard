@@ -7,10 +7,23 @@ Input columns (case-insensitive):
 as 0.0% and total cost as 0.0. A ``revenue`` column in the input is
 ignored and always recomputed as ``units * unit_price`` so that
 results are consistent with the Excel formulas in the dashboard.
+
+Edge-case behaviour (intended, tested):
+    * ``None`` or a completely column-less empty frame yields an empty
+      cleaned frame and zero KPIs (no crash).
+    * A frame with columns but missing required columns (after alias
+      normalisation) raises ``ValueError`` listing expected vs found.
+    * Rows with non-positive ``units``/``unit_price``, negative
+      ``unit_cost``, or non-finite (NaN/inf) amounts are dropped and
+      counted in ``dropped_rows`` -- negative/zero sales are excluded,
+      never netted into totals. Duplicate rows are kept and counted
+      individually (no de-duplication).
+    * Empty or all-invalid input yields zero KPIs and empty breakdowns.
 """
 
 from __future__ import annotations
 
+import math
 from typing import Any
 
 import pandas as pd
@@ -43,7 +56,9 @@ def clean_sales_data(df: pd.DataFrame) -> tuple[pd.DataFrame, int]:
     Dates are coerced to datetime, numeric columns are coerced with
     ``errors="coerce"``, and rows with a missing/invalid date, product,
     category, region, units or unit_price -- or non-positive units /
-    unit_price -- are dropped and counted.
+    unit_price, negative unit_cost, or non-finite amounts -- are
+    dropped and counted. ``None``/column-less empty input returns an
+    empty frame; missing required columns raise ``ValueError``.
     """
     if df is None or len(df.columns) == 0:
         return pd.DataFrame(
@@ -53,16 +68,24 @@ def clean_sales_data(df: pd.DataFrame) -> tuple[pd.DataFrame, int]:
     input_rows = len(df)
     out = _normalize_columns(df)
 
-    for col in REQUIRED_COLUMNS:
-        if col not in out.columns:
-            out[col] = pd.NA
+    missing = [col for col in REQUIRED_COLUMNS if col not in out.columns]
+    if missing:
+        raise ValueError(
+            "Missing required column(s): "
+            f"{missing}. Expected required columns: {list(REQUIRED_COLUMNS)} "
+            f"(aliases: {COLUMN_ALIASES}); found columns: {list(out.columns)}."
+        )
     if "unit_cost" not in out.columns:
         out["unit_cost"] = 0.0
 
-    out["date"] = pd.to_datetime(out["date"], errors="coerce")
+    out["date"] = pd.to_datetime(out["date"], errors="coerce", format="mixed")
     for col in ("units", "unit_price", "unit_cost"):
         out[col] = pd.to_numeric(out[col], errors="coerce")
     out["unit_cost"] = out["unit_cost"].fillna(0.0)
+    for col in ("units", "unit_price", "unit_cost"):
+        # astype(float) turns pd.NA into NaN so isfinite checks are safe;
+        # on an empty frame this is a no-op.
+        out[col] = out[col].astype(float)
 
     for col in ("product", "category", "region"):
         out[col] = out[col].astype("string").str.strip()
@@ -78,6 +101,9 @@ def clean_sales_data(df: pd.DataFrame) -> tuple[pd.DataFrame, int]:
         & (out["units"] > 0)
         & (out["unit_price"] > 0)
         & (out["unit_cost"] >= 0)
+        & out["units"].map(math.isfinite)
+        & out["unit_price"].map(math.isfinite)
+        & out["unit_cost"].map(math.isfinite)
     )
     dropped = int(input_rows - int(valid.sum()))
     cleaned = out.loc[valid].copy().reset_index(drop=True)
@@ -121,8 +147,13 @@ def _breakdown(cleaned: pd.DataFrame, column: str) -> list[dict[str, Any]]:
 
 def top_products(df: pd.DataFrame, n: int = 10) -> list[dict[str, Any]]:
     """Return the top ``n`` products by revenue from raw (or cleaned) data."""
-    cleaned, _ = clean_sales_data(df) if "month" not in df.columns else (df, 0)
-    if cleaned.empty:
+    if df is None:
+        return []
+    if "month" in df.columns and "revenue" in df.columns:
+        cleaned = df
+    else:
+        cleaned, _ = clean_sales_data(df)
+    if cleaned.empty or "product" not in cleaned.columns or "revenue" not in cleaned.columns:
         return []
     grouped = (
         cleaned.groupby("product", observed=True)
@@ -143,16 +174,32 @@ def top_products(df: pd.DataFrame, n: int = 10) -> list[dict[str, Any]]:
 
 
 def month_over_month_growth(revenue_by_month: dict[str, float]) -> dict[str, float | None]:
-    """Month-over-month revenue growth in percent; first month is ``None``."""
+    """Month-over-month revenue growth in percent; first month is ``None``.
+
+    Months with a missing, zero, or non-finite previous/current revenue
+    also yield ``None`` (never NaN/inf), so JSON/Excel consumers stay finite.
+    """
     result: dict[str, float | None] = {}
+    if not revenue_by_month:
+        return result
     previous: float | None = None
     for month in sorted(revenue_by_month):
-        current = float(revenue_by_month[month])
-        if previous is None or previous == 0:
+        try:
+            current = float(revenue_by_month[month])
+        except (TypeError, ValueError):
+            result[month] = None
+            previous = None
+            continue
+        if (
+            previous is None
+            or previous == 0
+            or not math.isfinite(previous)
+            or not math.isfinite(current)
+        ):
             result[month] = None
         else:
             result[month] = round((current - previous) / previous * 100.0, 2)
-        previous = current
+        previous = current if math.isfinite(current) else None
     return result
 
 
